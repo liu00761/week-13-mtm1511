@@ -1,0 +1,278 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+    --primary-color: #1e2a44;
+    --light-color:  #f6f3ea;
+    --secondary-color: #7b8fb8;
+    --accent-color: #d4af37;
+    --tertiary-color: #4c326e;
+    --background-color: #f6f3ea;
+    --small-padding: 1rem;
+    --line-height: 1.2rem;
+    --small-padding-2: 1.5rem;
+    --medium-margin: 2rem;
+    --large-margin: 3rem;
+    --linktext-color: #4c326e; 
+}
+
+/* @media (prefers-color-scheme: dark) {
+    :root {
+    --primary-color: #f6f3ea;
+    --light-color:  #f6f3ea;
+    --secondary-color: #7b8fb8;
+    --accent-color: #d4af37;
+    --tertiary-color: #4c326e;
+    --background-color: #1e2a44;
+    --small-padding: 1rem;
+    --line-height: 1.2rem;
+    --small-padding-2: 1.5rem;
+    --left-margin: 2rem;
+    --linktext-color: #f6f3ea;
+    }
+} */
+
+/* every tabbable element is visible when tabbed to, no custom focus outlines needed.
+ all font sizes, padding, and max-width set to rem or ch 
+ skip link is hidden until tabbed to
+ nothing breaks when zoomed in 200%*/
+
+body {
+    margin: 0;
+    background-color: var(--background-color);
+    height: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  gap: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+article img {
+    max-width: clamp(3rem, 100%, 28rem);
+    height: auto;
+}
+
+p {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.5; max-width: 65ch; margin-left: 2rem;}
+h1 {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.2; margin-left: 2rem; margin-top: var(--medium-margin);}
+h2 {color: var(--primary-color);font-family: Aboreto, system-ui, sans-serif; line-height: 1.2; font-size: 1.8rem; max-width: 65ch; margin-left: 2rem; text-decoration: none;}
+
+.visually-hidden {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  z-index: -1;
+}
+
+.visually-hidden:focus {
+    left: 0px;  
+    z-index: 1;
+}
+
+/* :focus-visible {
+    color: var(--primary-color);
+    border-radius: 3px;
+} */
+
+/* this actually makes the buttons less visible, the default focus styles seem to work just fine/better, especially for the gold cta button on the hero image. The default style for it creates a white outline withe a black outline on the inside, which contrasts well with the purple background and the gold button at the same time. Changing it makes the whole focus look become one colour, which makes the outline less visible.  */
+
+/* button:focus-visible, .cta:focus-visible {
+    outline: 3px;       
+} */
+
+header {
+    background-color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    -small-padding: 0.5rem;
+    padding: var(--small-padding);
+    /* variable override */
+    flex-wrap: wrap;
+}
+
+a.logo{
+    font-family: Aboreto, system-ui, sans-serif;
+    font-size: var(--medium-margin);
+    text-decoration: none;
+    color: var(--background-color);
+    text-align: center;
+    margin-top: var(--small-padding);
+}
+
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    list-style: none;
+    align-items: center;
+    gap: var(--small-padding);
+}
+
+.navbar li a {
+    color: var(--background-color);
+    text-decoration: none;
+    font-family: DM Sans, system-ui, sans-serif;
+}
+
+.cart {
+    color: var(--background-color);
+    text-decoration: none;
+    border: 1px solid #f6f3ea;
+    border-radius: 5px;
+    padding: 0.3rem;
+    font-family: DM Sans, system-ui, sans-serif;
+}
+
+.aside {
+    padding: var(--small-padding);
+}
+
+.hero {
+    margin: 0;
+    position: relative;
+    width: 100vw;
+}
+
+.herotext {
+    position: absolute;
+    z-index: 1;
+    bottom: var(--medium-margin);
+    left: var(--medium-margin);
+    width: 100vw;
+    margin: 0;
+    padding-top: var(--small-padding-2);
+    padding-bottom: var(--small-padding-2);
+    h2{color:var(--light-color)}
+    p {color: var(--light-color)}
+}
+
+.herotext .cta {
+    background-color: var(--accent-color);
+    padding: 0.5rem;
+    border-radius: 6px;
+    font-family: DM Sans, system-ui, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    &:hover {
+        background-color: var(--light-color);
+    }
+    /* & nesting */
+}
+
+.heroimage {
+    margin: 0;
+    width: 100vw;
+}
+.heroimage img {
+    max-width: 100%;
+}
+
+a.link {
+    color: var(--linktext-color);
+    text-decoration: underline;
+}
+
+p a .paragraphlink {
+    text-decoration: underline;
+}
+
+.productype {
+    margin-left: var(--large-margin);
+}
+
+.featured, .horoscope {
+    padding-top: var(--small-padding);
+}
+
+.carousel {
+    display: flex;
+    flex-direction: row;
+    gap: var(--small-padding-2);
+    margin: 0rem, var(--small-padding-2), var(--small-padding-2);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+div .card img {
+    border-radius: 12px;
+    justify-content: center;
+    width: 100%;
+}
+
+.card{
+    justify-content: center;
+    min-width: 10rem;
+    max-width: 20vw;
+}
+.card p {
+    line-height: 0.5rem;
+}
+
+footer {
+    background-color: var(--primary-color);
+}
+
+footer {
+    .footerlogo {
+        font-family: Aboreto;
+        color: var(--light-color);
+        font-size: 1.3rem;
+        margin-left: var(--medium-margin);
+    }
+    p {
+        color: var(--light-color);
+    }
+    margin-bottom: 0;
+    padding: 0.8rem;
+}
+
+@media (min-width: 767px) {
+    nav {
+    flex-direction: row;
+    justify-content: space-between;
+    }
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 70rem;
+    margin-left: var(--medium-margin);
+}
+
+.formsection{
+    margin: var(--small-padding);
+}
+
+/* important to have and one of the only good uses of !important because it has to override everything of someone has reduced motion settings.*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+details {
+    margin-left: var(--medium-margin);
+    margin-bottom: var(--small-padding);
+    border: 1px solid var(--secondary-color);
+    border-radius: 10px;
+}
+
+summary {
+    color: var(--primary-color);
+    font-family: DM Sans, system-ui, sans-serif; 
+    line-height: 1.5; 
+    max-width: 65ch; 
+    margin-left: 2rem;
+
+}
