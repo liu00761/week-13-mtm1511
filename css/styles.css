@@ -46,6 +46,11 @@ body {
   gap: 0;
 }
 
+main {
+    margin-left: var(--medium-margin);
+    margin-right: var(--medium-margin);
+}
+
 a {
     text-decoration: none;
 }
@@ -55,9 +60,9 @@ article img {
     height: auto;
 }
 
-p {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.5; max-width: 65ch; margin-left: 2rem;}
-h1 {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.2; margin-left: 2rem; margin-top: var(--medium-margin);}
-h2 {color: var(--primary-color);font-family: Aboreto, system-ui, sans-serif; line-height: 1.2; font-size: 1.8rem; max-width: 65ch; margin-left: 2rem; text-decoration: none;}
+p {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.5; max-width: 65ch;}
+h1 {color: var(--primary-color);font-family: DM Sans, system-ui, sans-serif; line-height: 1.2; margin-top: var(--medium-margin);}
+h2 {color: var(--primary-color);font-family: Aboreto, system-ui, sans-serif; line-height: 1.2; font-size: 1.5rem; max-width: 65ch; text-decoration: none;}
 
 .visually-hidden {
   position: absolute;
@@ -181,9 +186,9 @@ p a .paragraphlink {
     text-decoration: underline;
 }
 
-.productype {
+/* .productype {
     margin-left: var(--large-margin);
-}
+} */
 
 .featured, .horoscope {
     padding-top: var(--small-padding);
@@ -226,6 +231,7 @@ footer {
     }
     p {
         color: var(--light-color);
+        margin-left: var(--medium-margin);
     }
     margin-bottom: 0;
     padding: 0.8rem;
@@ -242,7 +248,6 @@ form {
     display: flex;
     flex-direction: column;
     max-width: 70rem;
-    margin-left: var(--medium-margin);
 }
 
 .formsection{
@@ -262,7 +267,6 @@ form {
 }
 
 details {
-    margin-left: var(--medium-margin);
     margin-bottom: var(--small-padding);
     border: 1px solid var(--secondary-color);
     border-radius: 10px;
@@ -273,6 +277,21 @@ summary {
     font-family: DM Sans, system-ui, sans-serif; 
     line-height: 1.5; 
     max-width: 65ch; 
-    margin-left: 2rem;
+}
 
+.video {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-top: 56.25%;
+}
+
+iframe {
+    position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
 }
